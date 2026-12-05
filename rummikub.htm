@@ -20,9 +20,9 @@
             --stage-h: min(100vh, calc(100vw * 9 / 16));
             --ui-scale: 1;
 
-            /* 依 16:9 舞台高度精準計算麻將磚尺寸，確保 24x4 牌桌 + 雙層黑架滿版免捲軸 */
-            --tile-h: calc(var(--stage-h) * 0.088);
-            --tile-w: calc(var(--stage-h) * 0.063);
+            /* 依 16:9 舞台高度精準計算麻將磚尺寸，確保 24x5 牌桌 + 雙層黑架滿版免捲軸 */
+            --tile-h: calc(var(--stage-h) * 0.084);
+            --tile-w: calc(var(--stage-h) * 0.060);
             --tile-radius: max(4px, calc(var(--stage-h) * 0.008));
             --tile-depth: max(2.5px, calc(var(--stage-h) * 0.005));
 
@@ -175,14 +175,14 @@
         }
 
         /* =====================================================================
-           24x4 牌桌網格與合法/違規/鏡射牌組底條視覺指示
+           24x5 牌桌網格與合法/違規/鏡射牌組底條視覺指示
            ===================================================================== */
         .board-grid {
             display: grid;
             grid-template-columns: repeat(24, var(--tile-w));
-            grid-template-rows: repeat(4, var(--tile-h));
-            gap: max(6px, calc(var(--stage-h) * 0.011)) max(2px, calc(var(--stage-h) * 0.003));
-            padding: max(6px, calc(var(--stage-h) * 0.01));
+            grid-template-rows: repeat(5, var(--tile-h));
+            gap: max(5px, calc(var(--stage-h) * 0.0095)) max(2px, calc(var(--stage-h) * 0.003));
+            padding: max(6px, calc(var(--stage-h) * 0.009));
             border-radius: 16px;
             background: rgba(4, 24, 42, 0.44);
             border: 1.5px solid rgba(125, 211, 252, 0.2);
@@ -681,13 +681,13 @@
             </div>
 
             <!-- =====================================================================
-                 中央主牌桌區域（24x4 寬螢幕網格 + Toast 訊息浮層 + 回合操作控制列）
+                 中央主牌桌區域（24x5 寬螢幕網格 + Toast 訊息浮層 + 回合操作控制列）
                  ===================================================================== -->
             <main class="flex-1 min-h-0 w-full flex flex-col relative z-10">
                 <!-- 浮動 Toast 提示區 -->
                 <div id="toast-container" class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1.5 w-[92%] max-w-xl"></div>
 
-                <!-- 24x4 牌桌置中畫布 -->
+                <!-- 24x5 牌桌置中畫布 -->
                 <div id="board-scroll-area" class="flex-1 min-h-0 w-full flex items-center justify-center px-2 py-1 overflow-hidden">
                     <div id="board-grid" class="board-grid"></div>
                 </div>
@@ -727,7 +727,7 @@
             <!-- =====================================================================
                  底部：2.5D 雙層黑色階梯牌架 + 789 / 777 理牌快捷鍵
                  ===================================================================== -->
-            <footer class="w-full px-3 pb-1.5 pt-0.5 shrink-0 z-30 flex items-center justify-center gap-2.5" style="height: calc(var(--stage-h) * 0.232);">
+            <footer class="w-full px-3 pb-1.5 pt-0.5 shrink-0 z-30 flex items-center justify-center gap-2.5" style="height: calc(var(--stage-h) * 0.222);">
                 <div class="flex flex-col gap-1.5 shrink-0">
                     <button id="btn-sort-run" title="依顏色與數字順序排列 (789 順組)" class="game-btn flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 border border-indigo-400/60 text-white shadow-[0_3px_0_#312e81]">
                         <span class="font-black hud-text-sm tracking-tight leading-none" style="font-family:'Fredoka',sans-serif;">789</span>
@@ -967,10 +967,10 @@
         'use strict';
 
         /* =====================================================================
-           1. 常數與設定 (16:9 寬螢幕 24x4 牌桌 + 雙層 14 欄黑色牌架 + 變臉資訊表)
+           1. 常數與設定 (16:9 寬螢幕 24x5 牌桌 + 雙層 14 欄黑色牌架 + 變臉資訊表)
            ===================================================================== */
         const BOARD_COLS = 24;
-        const BOARD_ROWS = 4;
+        const BOARD_ROWS = 5;
         const MIN_RACK_COLS = 14;
 
         const TILE_COLORS = {
@@ -3007,8 +3007,8 @@
                     }
                     root.style.setProperty('--stage-w', `${Math.floor(stageW)}px`);
                     root.style.setProperty('--stage-h', `${Math.floor(stageH)}px`);
-                    root.style.setProperty('--tile-h', `${(stageH * 0.088).toFixed(2)}px`);
-                    root.style.setProperty('--tile-w', `${(stageH * 0.063).toFixed(2)}px`);
+                    root.style.setProperty('--tile-h', `${(stageH * 0.084).toFixed(2)}px`);
+                    root.style.setProperty('--tile-w', `${(stageH * 0.060).toFixed(2)}px`);
                     root.style.setProperty('--ui-scale', (stageH / 900).toFixed(4));
                 }
             },
