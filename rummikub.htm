@@ -20,7 +20,7 @@
             --stage-h: min(100vh, calc(100vw * 9 / 16));
             --ui-scale: 1;
 
-            /* 依 16:9 舞台高度精準計算麻將磚尺寸，確保 18x5 牌桌 + 雙層黑架滿版免捲軸 */
+            /* 依 16:9 舞台高度精準計算麻將磚尺寸，確保 24x4 牌桌 + 雙層黑架滿版免捲軸 */
             --tile-h: calc(var(--stage-h) * 0.088);
             --tile-w: calc(var(--stage-h) * 0.063);
             --tile-radius: max(4px, calc(var(--stage-h) * 0.008));
@@ -175,13 +175,13 @@
         }
 
         /* =====================================================================
-           18x5 牌桌網格與合法/違規/鏡射牌組底條視覺指示
+           24x4 牌桌網格與合法/違規/鏡射牌組底條視覺指示
            ===================================================================== */
         .board-grid {
             display: grid;
-            grid-template-columns: repeat(18, var(--tile-w));
-            grid-template-rows: repeat(5, var(--tile-h));
-            gap: max(3px, calc(var(--stage-h) * 0.006)) max(2px, calc(var(--stage-h) * 0.0035));
+            grid-template-columns: repeat(24, var(--tile-w));
+            grid-template-rows: repeat(4, var(--tile-h));
+            gap: max(6px, calc(var(--stage-h) * 0.011)) max(2px, calc(var(--stage-h) * 0.003));
             padding: max(6px, calc(var(--stage-h) * 0.01));
             border-radius: 16px;
             background: rgba(4, 24, 42, 0.44);
@@ -681,13 +681,13 @@
             </div>
 
             <!-- =====================================================================
-                 中央主牌桌區域（18x5 寬螢幕網格 + Toast 訊息浮層 + 回合操作控制列）
+                 中央主牌桌區域（24x4 寬螢幕網格 + Toast 訊息浮層 + 回合操作控制列）
                  ===================================================================== -->
             <main class="flex-1 min-h-0 w-full flex flex-col relative z-10">
                 <!-- 浮動 Toast 提示區 -->
                 <div id="toast-container" class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1.5 w-[92%] max-w-xl"></div>
 
-                <!-- 18x5 牌桌置中畫布 -->
+                <!-- 24x4 牌桌置中畫布 -->
                 <div id="board-scroll-area" class="flex-1 min-h-0 w-full flex items-center justify-center px-2 py-1 overflow-hidden">
                     <div id="board-grid" class="board-grid"></div>
                 </div>
@@ -967,10 +967,10 @@
         'use strict';
 
         /* =====================================================================
-           1. 常數與設定 (16:9 寬螢幕 18x5 牌桌 + 雙層 14 欄黑色牌架 + 變臉資訊表)
+           1. 常數與設定 (16:9 寬螢幕 24x4 牌桌 + 雙層 14 欄黑色牌架 + 變臉資訊表)
            ===================================================================== */
-        const BOARD_COLS = 18;
-        const BOARD_ROWS = 5;
+        const BOARD_COLS = 24;
+        const BOARD_ROWS = 4;
         const MIN_RACK_COLS = 14;
 
         const TILE_COLORS = {
@@ -1015,8 +1015,8 @@
                 name: '鏡射百搭',
                 short: '鏡射0',
                 badgeColor: 'text-purple-300',
-                desc: '置於牌組正中央使左右完全鏡像對稱；本身數值為 0 分（破冰僅計兩側實牌點數）。',
-                example: '例：紅4・紅5・🪞・紅5・紅4 或 黑10・🪞・黑10'
+                desc: '置於牌組正中央使左右完全鏡像對稱（順子對稱、同數字對稱皆可）；本身數值為 0 分（破冰僅計兩側實牌點數）。',
+                example: '例：順子 紅4・紅5・🪞・紅5・紅4 ／ 同數 黑10・藍10・🪞・藍10・黑10'
             }
         };
 
@@ -2192,7 +2192,7 @@
         };
 
         /* =====================================================================
-           6. 鎖定手牌的「固定劇本互動式教學」引擎（經典 3 關 + 變臉版專屬第 4 關）
+           6. 鎖定手牌的「固定劇本互動式教學」引擎（經典 3 關 + 變臉版專屬 2 關）
            ===================================================================== */
         const TUTORIAL_CONTROLLER = {
             active: false,
@@ -2204,7 +2204,7 @@
             allStages: {
                 icebreak: {
                     id: 'icebreak',
-                    shortName: '1. 30點破冰',
+                    shortName: '1. 破冰',
                     icon: '🧊',
                     introTitle: '關卡 1：認識牌組與「30 點破冰」',
                     introBody: `
@@ -2216,9 +2216,9 @@
                     allowedIds: ['tut_r10', 'tut_r11', 'tut_r12'],
                     requiredPlayedIds: ['tut_r10', 'tut_r11', 'tut_r12'],
                     targetCells: [
-                        { r: 2, c: 7, hint: '紅10' },
-                        { r: 2, c: 8, hint: '紅11' },
-                        { r: 2, c: 9, hint: '紅12' }
+                        { r: 2, c: 10, hint: '紅10' },
+                        { r: 2, c: 11, hint: '紅11' },
+                        { r: 2, c: 12, hint: '紅12' }
                     ],
                     setupBoard() {
                         const b = GameApp.createEmptyBoard();
@@ -2270,7 +2270,7 @@
 
                 manipulate: {
                     id: 'manipulate',
-                    shortName: '2. 拆桌重組',
+                    shortName: '2. 拆桌',
                     icon: '🧩',
                     introTitle: '關卡 2：借用桌牌的「拆桌重組」',
                     introBody: `
@@ -2282,19 +2282,19 @@
                     allowedIds: ['tut_b8', 'tut_r8', 'tut_o8'],
                     requiredPlayedIds: ['tut_r8', 'tut_o8'],
                     targetCells: [
-                        { r: 3, c: 7, hint: '藍8' },
-                        { r: 3, c: 8, hint: '紅8' },
-                        { r: 3, c: 9, hint: '橘8' }
+                        { r: 3, c: 10, hint: '藍8' },
+                        { r: 3, c: 11, hint: '紅8' },
+                        { r: 3, c: 12, hint: '橘8' }
                     ],
                     setupBoard() {
                         const b = GameApp.createEmptyBoard();
                         b[0][1] = { id: 'tut_bg_r10', kind: 'normal', color: 'red', number: 10 };
                         b[0][2] = { id: 'tut_bg_r11', kind: 'normal', color: 'red', number: 11 };
                         b[0][3] = { id: 'tut_bg_r12', kind: 'normal', color: 'red', number: 12 };
-                        b[1][6] = { id: 'tut_bg_b5', kind: 'normal', color: 'blue', number: 5 };
-                        b[1][7] = { id: 'tut_bg_b6', kind: 'normal', color: 'blue', number: 6 };
-                        b[1][8] = { id: 'tut_bg_b7', kind: 'normal', color: 'blue', number: 7 };
-                        b[1][9] = { id: 'tut_b8',    kind: 'normal', color: 'blue', number: 8 };
+                        b[1][9]  = { id: 'tut_bg_b5', kind: 'normal', color: 'blue', number: 5 };
+                        b[1][10] = { id: 'tut_bg_b6', kind: 'normal', color: 'blue', number: 6 };
+                        b[1][11] = { id: 'tut_bg_b7', kind: 'normal', color: 'blue', number: 7 };
+                        b[1][12] = { id: 'tut_b8',    kind: 'normal', color: 'blue', number: 8 };
                         return b;
                     },
                     setupHand() {
@@ -2308,7 +2308,7 @@
                         ];
                     },
                     evaluateLive(board, playedIds, evalRes) {
-                        const b8StillInRun = board[1][9]?.id === 'tut_b8';
+                        const b8StillInRun = board[1][12]?.id === 'tut_b8';
                         const playedCount = this.requiredPlayedIds.filter(id => playedIds.has(id)).length;
                         if (b8StillInRun) {
                             return {
@@ -2345,7 +2345,7 @@
 
                 joker_swap: {
                     id: 'joker_swap',
-                    shortName: '3. 百搭替換',
+                    shortName: '3. 百搭',
                     icon: '🤡',
                     introTitle: '關卡 3：替換並活用「經典笑臉百搭」',
                     introBody: `
@@ -2357,9 +2357,9 @@
                     allowedIds: ['tut_jk1', 'tut_k4', 'tut_o9', 'tut_o10'],
                     requiredPlayedIds: ['tut_k4', 'tut_o9', 'tut_o10'],
                     targetCells: [
-                        { r: 3, c: 7, hint: '橘9' },
-                        { r: 3, c: 8, hint: '橘10' },
-                        { r: 3, c: 9, hint: '🤡百搭' }
+                        { r: 3, c: 10, hint: '橘9' },
+                        { r: 3, c: 11, hint: '橘10' },
+                        { r: 3, c: 12, hint: '🤡百搭' }
                     ],
                     setupBoard() {
                         const b = GameApp.createEmptyBoard();
@@ -2369,9 +2369,9 @@
                         b[0][5] = { id: 'tut_bg_b8', kind: 'normal', color: 'blue', number: 8 };
                         b[0][6] = { id: 'tut_bg_r8', kind: 'normal', color: 'red', number: 8 };
                         b[0][7] = { id: 'tut_bg_o8', kind: 'normal', color: 'orange', number: 8 };
-                        b[1][7] = { id: 'tut_bg_k3', kind: 'normal', color: 'black', number: 3 };
-                        b[1][8] = { id: 'tut_jk1',   kind: 'joker',  jokerType: 'classic', color: 'red', number: 0 };
-                        b[1][9] = { id: 'tut_bg_k5', kind: 'normal', color: 'black', number: 5 };
+                        b[1][10] = { id: 'tut_bg_k3', kind: 'normal', color: 'black', number: 3 };
+                        b[1][11] = { id: 'tut_jk1',   kind: 'joker',  jokerType: 'classic', color: 'red', number: 0 };
+                        b[1][12] = { id: 'tut_bg_k5', kind: 'normal', color: 'black', number: 5 };
                         return b;
                     },
                     setupHand() {
@@ -2384,8 +2384,8 @@
                         ];
                     },
                     evaluateLive(board, playedIds, evalRes) {
-                        const k4InSlot = board[1][8]?.id === 'tut_k4';
-                        const jkStillInOldSlot = board[1][8]?.id === 'tut_jk1';
+                        const k4InSlot = board[1][11]?.id === 'tut_k4';
+                        const jkStillInOldSlot = board[1][11]?.id === 'tut_jk1';
                         const orangePlayed = (playedIds.has('tut_o9') ? 1 : 0) + (playedIds.has('tut_o10') ? 1 : 0);
 
                         if (jkStillInOldSlot) {
@@ -2421,96 +2421,200 @@
                     `
                 },
 
-                twist_master: {
-                    id: 'twist_master',
-                    shortName: '4. 變臉實戰',
+                twist_double_color: {
+                    id: 'twist_double_color',
+                    shortName: '4. 雙人變色',
                     icon: '🎭',
-                    introTitle: '進階關卡：變臉三絕技（雙人・變色・鏡射）',
+                    introTitle: '進階關卡 ①：雙人百搭 (×2) 與 變色百搭 (⇄)',
                     introBody: `
-                        <p>歡迎來到 <b>Rummikub Twist 變臉進階版</b>！桌面上有 3 組缺了關鍵橋樑的特殊牌陣：</p>
+                        <p>歡迎來到 <b>Rummikub Twist 變臉進階版</b>！先來實戰前兩款特殊變臉牌：</p>
                         <ul class="list-disc pl-5 space-y-1 text-purple-100">
-                            <li><b>雙人百搭 (×2)</b>：補進【紅8 □ 紅11】，一次同時代表 9 與 10！</li>
-                            <li><b>變色百搭 (⇄)</b>：補進【藍4・藍5 □ 橘7・橘8】，讓順組從藍色切換為橘色！</li>
-                            <li><b>鏡射百搭 (🪞0)</b>：補進【黑10 □ 黑10】正中央，讓左右完全鏡像對稱！</li>
+                            <li><b>雙人百搭 (×2)</b>：補進【紅8 □ 紅11】，一次同時代表 <b>9 與 10</b>！（注意：實體仍算 1 張，整組須 ≥ 3 張牌）</li>
+                            <li><b>變色百搭 (⇄)</b>：補進【藍4・藍5 □ 橘7・橘8】，作為橋樑讓順組從藍色切換為橘色（前後必須異色）！</li>
                         </ul>
-                        <p class="text-amber-300 font-bold">🎯 本關任務：把牌架上發光的 3 張變臉百搭拖進對應金色缺口，看見全桌亮綠/紫光後按「✓ 確認出牌」！</p>
+                        <p class="text-amber-300 font-bold">🎯 本關任務：把下方發光的【雙人百搭 ×2】與【變色百搭 ⇄】放入對應金色缺口，再按「✓ 確認出牌」！</p>
                     `,
                     hasMelded: true,
-                    allowedIds: ['tut_tw_double', 'tut_tw_color', 'tut_tw_mirror'],
-                    requiredPlayedIds: ['tut_tw_double', 'tut_tw_color', 'tut_tw_mirror'],
+                    allowedIds: ['tut_tw_double', 'tut_tw_color'],
+                    requiredPlayedIds: ['tut_tw_double', 'tut_tw_color'],
                     targetCells: [
-                        { r: 0, c: 8, hint: '雙人×2' },
-                        { r: 2, c: 8, hint: '變色⇄' },
-                        { r: 4, c: 8, hint: '鏡射0' }
+                        { r: 1, c: 11, hint: '雙人×2' },
+                        { r: 3, c: 11, hint: '變色⇄' }
                     ],
                     setupBoard() {
                         const b = GameApp.createEmptyBoard();
-                        b[0][7]  = { id: 'tut_tw_r8',   kind: 'normal', color: 'red',    number: 8 };
-                        b[0][9]  = { id: 'tut_tw_r11',  kind: 'normal', color: 'red',    number: 11 };
-                        b[2][6]  = { id: 'tut_tw_b4',   kind: 'normal', color: 'blue',   number: 4 };
-                        b[2][7]  = { id: 'tut_tw_b5',   kind: 'normal', color: 'blue',   number: 5 };
-                        b[2][9]  = { id: 'tut_tw_o7',   kind: 'normal', color: 'orange', number: 7 };
-                        b[2][10] = { id: 'tut_tw_o8',   kind: 'normal', color: 'orange', number: 8 };
-                        b[4][7]  = { id: 'tut_tw_k10a', kind: 'normal', color: 'black',  number: 10 };
-                        b[4][9]  = { id: 'tut_tw_k10b', kind: 'normal', color: 'black',  number: 10 };
+                        b[1][10] = { id: 'tut_tw_r8',  kind: 'normal', color: 'red',    number: 8 };
+                        b[1][12] = { id: 'tut_tw_r11', kind: 'normal', color: 'red',    number: 11 };
+                        b[3][9]  = { id: 'tut_tw_b4',  kind: 'normal', color: 'blue',   number: 4 };
+                        b[3][10] = { id: 'tut_tw_b5',  kind: 'normal', color: 'blue',   number: 5 };
+                        b[3][12] = { id: 'tut_tw_o7',  kind: 'normal', color: 'orange', number: 7 };
+                        b[3][13] = { id: 'tut_tw_o8',  kind: 'normal', color: 'orange', number: 8 };
                         return b;
                     },
                     setupHand() {
                         return [
                             { id: 'tut_tw_double', kind: 'joker', jokerType: 'double',       color: 'red', number: 0 },
                             { id: 'tut_tw_color',  kind: 'joker', jokerType: 'color_change', color: 'red', number: 0 },
-                            { id: 'tut_tw_mirror', kind: 'joker', jokerType: 'mirror',       color: 'red', number: 0 },
-                            { id: 'tut_lock_r3', kind: 'normal', color: 'red',  number: 3 },
-                            { id: 'tut_lock_b9', kind: 'normal', color: 'blue', number: 9 }
+                            { id: 'tut_lock_r3', kind: 'normal', color: 'red',   number: 3 },
+                            { id: 'tut_lock_b9', kind: 'normal', color: 'blue',  number: 9 },
+                            { id: 'tut_lock_k6', kind: 'normal', color: 'black', number: 6 }
                         ];
                     },
                     evaluateLive(board, playedIds, evalRes) {
-                        const doubleOk = board[0][8]?.id === 'tut_tw_double';
-                        const colorOk  = board[2][8]?.id === 'tut_tw_color';
-                        const mirrorOk = board[4][8]?.id === 'tut_tw_mirror';
-                        const doneCount = (doubleOk ? 1 : 0) + (colorOk ? 1 : 0) + (mirrorOk ? 1 : 0);
+                        const doubleOk = board[1][11]?.id === 'tut_tw_double';
+                        const colorOk  = board[3][11]?.id === 'tut_tw_color';
+                        const doneCount = (doubleOk ? 1 : 0) + (colorOk ? 1 : 0);
 
                         if (!doubleOk) {
                             return {
                                 ready: false,
-                                instruction: '① 請將【雙人百搭 ×2】放入上方【紅8 □ 紅11】的缺口（一次補齊 9 與 10）！',
-                                subhint: `變臉牌就位進度：${doneCount} / 3 張`
+                                instruction: '① 請將【雙人百搭 ×2】放入上方【紅8 □ 紅11】缺口（一次補齊 9 與 10，合計 38 分）！',
+                                subhint: `變臉牌就位進度：${doneCount} / 2 張`
                             };
                         }
                         if (!colorOk) {
                             return {
                                 ready: false,
-                                instruction: '② 漂亮！接著把【變色百搭 ⇄】放入中間【藍4・藍5 □ 橘7・橘8】切換顏色！',
-                                subhint: `變臉牌就位進度：${doneCount} / 3 張（變色百搭前後必須異色）`
-                            };
-                        }
-                        if (!mirrorOk) {
-                            return {
-                                ready: false,
-                                instruction: '③ 最後把【鏡射百搭 0】放入下方【黑10 □ 黑10】正中央形成鏡像對稱！',
-                                subhint: `變臉牌就位進度：${doneCount} / 3 張（鏡射牌面為 0 分，兩側對稱計 20 分）`
+                                instruction: '② 漂亮！接著把【變色百搭 ⇄】放入下方【藍4・藍5 □ 橘7・橘8】完成跨色順組！',
+                                subhint: `變臉牌就位進度：${doneCount} / 2 張（變色百搭僅能用於順組，且前後必須異色）`
                             };
                         }
                         if (!evalRes.canConfirm) {
                             return {
                                 ready: false,
-                                instruction: '請確認三組變臉牌陣都已亮起綠線/紫金光條！',
+                                instruction: '請確認兩組牌陣皆亮起合法綠線！',
                                 subhint: '確認無誤後即可點擊「✓ 確認出牌」。'
                             };
                         }
                         return {
                             ready: true,
-                            instruction: '🎉 太神啦！三種變臉百搭全部啟動，快按【✓ 確認出牌】進入變臉版實戰！',
-                            subhint: '雙人(8-9-10-11)、變色(藍4-5-⇄-橘7-8)、鏡射(黑10-🪞-黑10) 全部合法！'
+                            instruction: '🎉 雙人與變色百搭皆已成功啟動！請點選【✓ 確認出牌】進入鏡射對稱實戰！',
+                            subhint: '紅8-×2(9,10)-紅11 (38分) 與 藍4-5-⇄(6)-橘7-8 (30分) 全部合法！'
                         };
                     },
-                    clearTitle: '🎭 變臉大師結業！',
+                    clearTitle: '🎭 雙人 ×2 與 變色 ⇄ 過關！',
+                    clearBody: `
+                        <p>太棒了！您已掌握<b>雙人百搭（一次補 2 格）</b>與<b>變色百搭（順組跨色橋樑）</b>。</p>
+                        <p class="text-purple-200 font-bold">下一關來親手演練最具特色的「鏡射百搭」——同時體驗順子對稱與同數字對稱！</p>
+                    `
+                },
+
+                twist_mirror: {
+                    id: 'twist_mirror',
+                    shortName: '5. 鏡射對稱',
+                    icon: '🪞',
+                    introTitle: '進階關卡 ②：鏡射百搭（順子對稱 & 同數字對稱）',
+                    introBody: `
+                        <p><b>鏡射百搭 (🪞 0分)</b> 必須放在牌組<b>正中央</b>，讓左右兩側顏色與數字完全鏡像對稱，共有兩種玩法：</p>
+                        <ul class="list-disc pl-5 space-y-1 text-purple-100">
+                            <li><b>① 順子對稱</b>：上方牌陣補齊成 <b>【紅4・紅5・🪞・紅5・紅4】</b>（兩側各自構成順子且完全鏡射，計 18 分）。</li>
+                            <li><b>② 同數字對稱</b>：下方牌陣補齊成 <b>【黑10・藍10・🪞・藍10・黑10】</b>（兩側構成同數群組且完全鏡射，計 40 分；實戰中單對【黑10・🪞・黑10】亦合法）。</li>
+                        </ul>
+                        <p class="text-amber-300 font-bold">🎯 本關任務：把手牌的 2 張【鏡射百搭】與【紅4】、【黑10】放入對應金色缺口，看見兩道紫金鏡射光條後按「✓ 確認出牌」！</p>
+                    `,
+                    hasMelded: true,
+                    allowedIds: ['tut_tw_mirror1', 'tut_tw_mirror2', 'tut_tw_r4_right', 'tut_tw_k10_right'],
+                    requiredPlayedIds: ['tut_tw_mirror1', 'tut_tw_mirror2', 'tut_tw_r4_right', 'tut_tw_k10_right'],
+                    targetCells: [
+                        { r: 1, c: 11, hint: '鏡射0' },
+                        { r: 1, c: 13, hint: '紅4' },
+                        { r: 3, c: 11, hint: '鏡射0' },
+                        { r: 3, c: 13, hint: '黑10' }
+                    ],
+                    setupBoard() {
+                        const b = GameApp.createEmptyBoard();
+                        // 上方（Row 1）：順子對稱 -> 紅4・紅5・[鏡射0]・紅5・[紅4]
+                        b[1][9]  = { id: 'tut_tw_r4_left',  kind: 'normal', color: 'red', number: 4 };
+                        b[1][10] = { id: 'tut_tw_r5_left',  kind: 'normal', color: 'red', number: 5 };
+                        b[1][12] = { id: 'tut_tw_r5_right', kind: 'normal', color: 'red', number: 5 };
+                        // 下方（Row 3）：同數字對稱 -> 黑10・藍10・[鏡射0]・藍10・[黑10]
+                        b[3][9]  = { id: 'tut_tw_k10_left',  kind: 'normal', color: 'black', number: 10 };
+                        b[3][10] = { id: 'tut_tw_b10_left',  kind: 'normal', color: 'blue',  number: 10 };
+                        b[3][12] = { id: 'tut_tw_b10_right', kind: 'normal', color: 'blue',  number: 10 };
+                        return b;
+                    },
+                    setupHand() {
+                        return [
+                            { id: 'tut_tw_mirror1',   kind: 'joker',  jokerType: 'mirror', color: 'red',   number: 0 },
+                            { id: 'tut_tw_mirror2',   kind: 'joker',  jokerType: 'mirror', color: 'blue',  number: 0 },
+                            { id: 'tut_tw_r4_right',  kind: 'normal', color: 'red',        number: 4 },
+                            { id: 'tut_tw_k10_right', kind: 'normal', color: 'black',      number: 10 },
+                            { id: 'tut_lock_o3',      kind: 'normal', color: 'orange',     number: 3 },
+                            { id: 'tut_lock_b9',      kind: 'normal', color: 'blue',       number: 9 }
+                        ];
+                    },
+                    evaluateLive(board, playedIds, evalRes) {
+                        const runHasMirror = RuleEngine.getJokerType(board[1][11]) === 'mirror';
+                        const runHasR4     = board[1][13]?.id === 'tut_tw_r4_right';
+                        const grpHasMirror = RuleEngine.getJokerType(board[3][11]) === 'mirror';
+                        const grpHasK10    = board[3][13]?.id === 'tut_tw_k10_right';
+                        const doneCount = (runHasMirror ? 1 : 0) + (runHasR4 ? 1 : 0) + (grpHasMirror ? 1 : 0) + (grpHasK10 ? 1 : 0);
+
+                        if (!runHasMirror || !runHasR4) {
+                            if (!runHasMirror && !runHasR4) {
+                                return {
+                                    ready: false,
+                                    instruction: '①【順子對稱】請將任一張【鏡射百搭 0】放入上方中央缺口，並將【紅4】補到最右側！',
+                                    subhint: `完成進度：${doneCount} / 4 張（目標：紅4・紅5・🪞・紅5・紅4，計 18 分）`
+                                };
+                            }
+                            if (!runHasMirror) {
+                                return {
+                                    ready: false,
+                                    instruction: '①【順子對稱】紅4 已就位！請把任一張【鏡射百搭 0】放入上方正中央缺口！',
+                                    subhint: `完成進度：${doneCount} / 4 張（鏡射百搭放正中央後即亮起紫金光條）`
+                                };
+                            }
+                            return {
+                                ready: false,
+                                instruction: '①【順子對稱】已放好鏡射百搭！請把手牌【紅4】補到最右側，使左右完全鏡像對稱！',
+                                subhint: `完成進度：${doneCount} / 4 張（左側是 紅4・紅5，右側必須對稱排成 紅5・紅4）`
+                            };
+                        }
+
+                        if (!grpHasMirror || !grpHasK10) {
+                            if (!grpHasMirror && !grpHasK10) {
+                                return {
+                                    ready: false,
+                                    instruction: '② 順子對稱完成！接著做【同數字對稱】：把另一張【鏡射百搭 0】放下方中央，【黑10】補最右側！',
+                                    subhint: `完成進度：${doneCount} / 4 張（目標：黑10・藍10・🪞・藍10・黑10，計 40 分）`
+                                };
+                            }
+                            if (!grpHasMirror) {
+                                return {
+                                    ready: false,
+                                    instruction: '②【同數字對稱】黑10 已就位！請將另一張【鏡射百搭 0】放入下方正中央缺口！',
+                                    subhint: `完成進度：${doneCount} / 4 張（鏡射本身計 0 分，兩側四張 10 合計 40 分）`
+                                };
+                            }
+                            return {
+                                ready: false,
+                                instruction: '②【同數字對稱】最後一步！請將手牌【黑10】放到下方最右側完成鏡像對稱！',
+                                subhint: `完成進度：${doneCount} / 4 張（左側是 黑10・藍10，右側必須對稱排成 藍10・黑10）`
+                            };
+                        }
+
+                        if (!evalRes.canConfirm) {
+                            return {
+                                ready: false,
+                                instruction: '請確認上下兩組鏡射牌陣都已亮起紫金光條！',
+                                subhint: '確認無誤後即可點擊「✓ 確認出牌」。'
+                            };
+                        }
+
+                        return {
+                            ready: true,
+                            instruction: '🎉 完美！順子對稱與同數字對稱全部達成，快點【✓ 確認出牌】進入變臉版實戰！',
+                            subhint: '順子對稱 🪞18 分 + 同數字對稱 🪞40 分，兩道紫金光條完美點亮！'
+                        };
+                    },
+                    clearTitle: '🪞 變臉大師全套結業！',
                     clearBody: `
                         <p>太精彩了！您已親手實作掌握 <b>Rummikub Twist</b> 全套變臉技巧：</p>
                         <ul class="list-disc pl-5 space-y-1 text-purple-200">
-                            <li><b>雙人百搭 ×2</b>：跨 2 連號或補群組 2 色（整組仍須 ≥ 3 張牌）。</li>
+                            <li><b>雙人百搭 ×2</b>：一次跨 2 連號或補群組 2 色（整組仍須 ≥ 3 張牌）。</li>
                             <li><b>變色百搭 ⇄</b>：專屬順組跨色橋樑，前後兩端必須不同色。</li>
-                            <li><b>鏡射百搭 0</b>：置中鏡像對稱，破冰計分時本身算 0 分。</li>
+                            <li><b>鏡射百搭 0</b>：置於正中央達成<b>順子對稱</b>或<b>同數字對稱</b>（單對或群組皆可），破冰時百搭本身計 0 分！</li>
                         </ul>
                         <p class="text-amber-300 font-bold pt-1">立即展開 112 張變臉進階版 AI 對決吧！</p>
                     `
@@ -2527,13 +2631,17 @@
                 this.onFinishCallback = onFinish;
 
                 if (twistOnly) {
-                    this.activeStages = [this.allStages.twist_master];
+                    this.activeStages = [
+                        this.allStages.twist_double_color,
+                        this.allStages.twist_mirror
+                    ];
                 } else if (mode === 'twist') {
                     this.activeStages = [
                         this.allStages.icebreak,
                         this.allStages.manipulate,
                         this.allStages.joker_swap,
-                        this.allStages.twist_master
+                        this.allStages.twist_double_color,
+                        this.allStages.twist_mirror
                     ];
                 } else {
                     this.activeStages = [
@@ -2940,8 +3048,8 @@
                     twistCard.className = 'mode-card text-left p-3.5 rounded-2xl border-2 border-purple-400 bg-purple-500/20 shadow-lg transition relative';
                     twistPanel.classList.remove('hidden');
                     directTwistBtn.classList.remove('hidden');
-                    tutBadge.textContent = '含變臉共 4 關';
-                    tutDesc.textContent = '完整體驗經典 3 關 + 第 4 關「雙人・變色・鏡射」三大變臉牌專屬實戰教學！';
+                    tutBadge.textContent = '含變臉共 5 關';
+                    tutDesc.textContent = '完整體驗經典 3 關 + 變臉 2 大實戰關卡（雙人・變色、鏡射順子與同數字對稱）！';
                 }
 
                 document.querySelectorAll('.opt-players').forEach(b => {
@@ -3570,7 +3678,7 @@
             },
 
             /* =====================================================================
-               8. 牌磚移動、水平智慧擠位插入與 Pointer 拖曳系統
+               9. 畫面渲染模組 (HUD、對手列、24x4 牌桌、雙層黑牌架、通知 Toast)
                ===================================================================== */
             canMoveTileFrom(area, r, c) {
                 if (this.state.currentTurn !== 0 || this.state.gameOver) return false;
